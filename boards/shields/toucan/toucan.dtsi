@@ -96,6 +96,17 @@
 };
 
 / {
+    behaviors {
+        // 押したときは何もせず、離したときに &mo 3 の解放(MOU を抜く)だけを送る。
+        // マクロは押下と解放の対応を状態として持たないので、押下が来ずに解放だけ
+        // 来ても(ベースで触り始めた場合)そのまま動く。
+        mou_off_on_release: mou_off_on_release {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_pause_for_release>, <&macro_release &mo 3>;
+        };
+    };
+
     input_processors {
         // FUN レイヤの縦スクロールをズームに変える。ピンチにしないのは、二本指
         // スクロール中に指の間隔がわずかに変わるだけでズームと誤判定されるため。
@@ -128,6 +139,18 @@
 
             codes = <INPUT_BTN_TOUCH>;
             bindings  = <&mo 3>;
+        };
+
+        // NAV のチェーン用。is_touching_processor を NAV に入れない(触れても MOU を
+        // 入れない)まま、「MOU で触り始めて NAV に切り替えてから離す」と MOU が残るのを
+        // 防ぐため、指を離したときに MOU を抜くことだけをする。
+        // ベースのチェーンで離したときと同じく、MOU が入っていなければ何も起きない。
+        touch_release_mou_processor: touch_release_mou_processor {
+            compatible = "zmk,input-processor-behaviors";
+            #input-processor-cells = <0>;
+
+            codes = <INPUT_BTN_TOUCH>;
+            bindings  = <&mou_off_on_release>;
         };
 
         // チェーンの前寄りに置かないこと。速度をスケーラ適用後の値で測る必要があり、
@@ -209,6 +232,9 @@
                 &zip_xy_to_scroll_mapper
                 &zip_scroll_scaler 1 40
                 &scroll_momentum
+                // scroll_momentum より後ろに置くこと。behaviors プロセッサは一致した
+                // イベントをそこで止めるので、前に置くとタッチで慣性が止まらなくなる。
+                &touch_release_mou_processor
             >;
         };
 

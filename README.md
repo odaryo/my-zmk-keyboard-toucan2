@@ -50,7 +50,7 @@ Workspace switching is a personal setting, not a macOS default: this config send
 
 Every scrolling gesture goes through the two-stage speed and momentum: swipe gently and nothing changes, flick and the scroll keeps coasting until you touch the pad again.
 
-The gaps in the NAV column are not oversights: a layer override that matches replaces the base processor chain outright, and the NAV chain deliberately leaves out `swipe_button_mapper` and `is_touching_processor`. Button events are untouched by any of this, so tapping still clicks on every layer.
+The gaps in the NAV column are not oversights: a layer override that matches replaces the base processor chain outright, and the NAV chain deliberately leaves out `swipe_button_mapper` and `is_touching_processor`. Touching the pad on NAV does not turn MOU on, but lifting the finger still turns it off, so starting a touch on MOU and lifting it on NAV does not leave MOU stuck. Button events are untouched by any of this, so tapping still clicks on every layer.
 
 Every shortcut gesture assumes macOS. Define `TOUCAN_WIN_MODE` at the top of [boards/shields/toucan/toucan.dtsi](boards/shields/toucan/toucan.dtsi) to switch the zoom and three-finger bindings to their Windows equivalents.
 
