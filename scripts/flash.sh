@@ -10,7 +10,8 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 TARGET="${1:-left}"
-VOLUME="/Volumes/XIAO-SENSE"
+# ブートローダのバージョンによってドライブ名が XIAO-SENSE / XIAO-BOOT と異なるので両方待つ。
+VOLUMES=("/Volumes/XIAO-SENSE" "/Volumes/XIAO-BOOT")
 
 case "$TARGET" in
     left)  UF2="$REPO/firmware/toucan_left.uf2" ;;
@@ -33,9 +34,15 @@ fi
 echo ""
 echo "=== Ready to flash: $(basename "$UF2") ==="
 echo "対象のキーボード (${TARGET}) をUSB接続し、リセットボタンをダブルクリックしてください。"
-echo "(${VOLUME} がマウントされるのを待っています... Ctrl+C で中断)"
+echo "(${VOLUMES[*]} のどちらかがマウントされるのを待っています... Ctrl+C で中断)"
 
-until [[ -d "$VOLUME" ]]; do sleep 1; done
+VOLUME=""
+until [[ -n "$VOLUME" ]]; do
+    for v in "${VOLUMES[@]}"; do
+        [[ -d "$v" ]] && VOLUME="$v" && break
+    done
+    [[ -n "$VOLUME" ]] || sleep 1
+done
 
 echo "Detected $VOLUME — copying..."
 cp -X "$UF2" "$VOLUME/" 2>/dev/null || cp "$UF2" "$VOLUME/"
