@@ -202,7 +202,10 @@
                 &edge_scroll
                 // ホイールに変換した後で反転しないのは、二本指スクロールまで逆向きに
                 // なるため(二本指はドライバの時点でホイールになっている)。
-                &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+                // 向きは二本指スクロールに合わせる。ドライバは二本指を HWHEEL = +REL_X、
+                // WHEEL = -REL_Y (invert-scroll-y) で出すので、反転するのは Y だけ。
+                // X まで反転すると横だけ二本指と逆向きになる。
+                &zip_xy_transform INPUT_TRANSFORM_Y_INVERT
                 &zip_xy_to_scroll_mapper
                 &zip_scroll_scaler 1 40
                 &scroll_momentum

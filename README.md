@@ -34,7 +34,7 @@ NAV and FUN change the trackpad. Every other layer uses the base input-processor
 
 | Gesture | BASE / MOU | NAV | FUN |
 | --- | --- | --- | --- |
-| One-finger drag | Move the cursor | Scroll (both axes inverted) | Move the cursor |
+| One-finger drag | Move the cursor | Scroll both ways, diagonals included, in the same direction as a two-finger swipe | Move the cursor |
 | One-finger drag inside the rightmost 4% | Scroll vertically (edge scrolling) | Scroll vertically | Zoom (`⌘=` / `⌘-`) |
 | Two-finger swipe, horizontal | Scroll horizontally | same | same |
 | Two-finger swipe, vertical | Scroll vertically | same | Zoom (`⌘=` / `⌘-`) |
