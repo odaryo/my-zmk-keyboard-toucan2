@@ -5,8 +5,9 @@
 
 #define BASE  0
 #define NAV   1
-#define FUN   2
-#define MOUSE 3
+#define FUN1  2
+#define FUN2  3
+#define MOUSE 4
 
 #define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
@@ -88,7 +89,7 @@
             bindings = <&bt BT_CLR>;
         };
 
-        // FUN のロール押しで BT_CLR が暴発しペアリングが消えていたので、2秒長押ししたときだけ発動させる。
+        // FUN1 のロール押しで BT_CLR が暴発しペアリングが消えていたので、2秒長押ししたときだけ発動させる。
         // tap-preferred にするのは、押している間に他のキーを押しても長押し扱いにしないため。
         bt_clr_hold: bt_clr_hold {
             compatible = "zmk,behavior-hold-tap";
@@ -152,7 +153,7 @@
         base {
             display-name = "BASE";
             bindings = <
-&kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp MINUS  &kp LGUI  &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F  &kp G  &kp H  &hmr LSHFT J  &hmr LCTRL K  &hmr LALT L  &hmr LGUI SEMI  &kp SQT  &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp EQUAL  &kp LCTRL  &lt_hp NAV SPACE  &lt_hp FUN ESC  &lt_hp FUN RET  &lt_nav_bspc NAV BSPC  &kp DEL
+&kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp MINUS  &kp LGUI  &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F  &kp G  &kp H  &hmr LSHFT J  &hmr LCTRL K  &hmr LALT L  &hmr LGUI SEMI  &kp SQT  &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp EQUAL  &kp LCTRL  &lt_hp NAV SPACE  &lt_hp FUN1 ESC  &lt_hp FUN2 RET  &lt_nav_bspc NAV BSPC  &kp DEL
             >;
         };
 
@@ -163,10 +164,19 @@
             >;
         };
 
-        fun {
-            display-name = "FUN";
+        // FUN は左右の手で分ける。FUN1 は左手側、FUN2 は右手側だけを持ち、反対の手は &trans。
+        // 両方を同時に押すと &trans が互いの下に抜けて、両手分の FUN になる。
+        fun1 {
+            display-name = "FUN1";
             bindings = <
-&bt_clr_hold 0 0  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &trans  &trans  &kp LC(LS(LEFT))  &kp LC(DOWN)  &kp LC(UP)  &kp LC(LS(RIGHT))  &mkp LCLK  &trans  &kp F4  &kp F5  &kp F6  &kp F12  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F1  &kp F2  &kp F3  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&bt_clr_hold 0 0  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LC(LS(LEFT))  &kp LC(DOWN)  &kp LC(UP)  &kp LC(LS(RIGHT))  &mkp LCLK  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        fun2 {
+            display-name = "FUN2";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F4  &kp F5  &kp F6  &kp F12  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F1  &kp F2  &kp F3  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 

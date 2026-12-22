@@ -6,17 +6,19 @@
 
 ![keymap](docs/keymap.svg)
 
-Four layers, all reached from the thumbs:
+Five layers, all reached from the thumbs:
 
 | Layer | How to reach it | What it holds |
 | --- | --- | --- |
 | BASE | — | Letters, home row mods |
 | NAV | Hold left `Space` or right `Backspace` | Digits, brackets, arrows, `Home`/`End`/`PgUp`/`PgDn` |
-| FUN | Hold left `Esc` or right `Enter` | `F1`–`F12`, Bluetooth profiles on the left top row (hold `Tab` for 2 s to clear), workspace shortcuts on `A`/`S`/`D`/`F`, left click on `G` |
+| FUN1 | Hold left `Esc` | Left hand only: Bluetooth profiles on the top row (hold `Tab` for 2 s to clear), workspace shortcuts on `A`/`S`/`D`/`F`, left click on `G` |
+| FUN2 | Hold right `Enter` | Right hand only: `F1`–`F10` and `F12` |
 | MOU | Automatic mouse layer — active while a finger rests on the trackpad | Right thumbs and `T`/`G`/`B` become mouse buttons, `Q`/`W`/`E` take screenshots (`⌘`+`W` still closes the window) |
 
 Details that the picture cannot show:
 
+- **FUN1 and FUN2 each cover one hand.** The other hand is transparent and keeps typing whatever is underneath. Hold both and the two halves add up to a full function layer.
 - **Home row mods** sit on `A`/`S`/`D`/`F` and `J`/`K`/`L`/`;` — Cmd, Alt, Ctrl, Shift, mirrored. Cmd and Ctrl are swapped relative to their usual places on purpose. They are timerless: `tapping-term-ms` is 2000 ms and the hold is decided purely by *which* key comes next. `hold-trigger-key-positions` only lists the opposite hand plus the thumbs, so same-hand rolls always tap. `require-prior-idle-ms = 150` keeps fast typing from turning into modifiers.
 - The **NAV layer carries the same home row mods** on the same physical keys.
 
@@ -30,9 +32,9 @@ It uses [keymap-drawer](https://github.com/caksoylar/keymap-drawer) through `uvx
 
 # Trackpad gestures
 
-NAV and FUN change the trackpad. Every other layer uses the base input-processor chain.
+NAV, FUN1 and FUN2 change the trackpad, and the two FUN layers change it in the same way. Every other layer uses the base input-processor chain.
 
-| Gesture | BASE / MOU | NAV | FUN |
+| Gesture | BASE / MOU | NAV | FUN1 / FUN2 |
 | --- | --- | --- | --- |
 | One-finger drag | Move the cursor | Scroll both ways, diagonals included, in the same direction as a two-finger swipe | Move the cursor |
 | One-finger drag inside the rightmost 4% | Scroll vertically (edge scrolling) | Scroll vertically | Zoom (`⌘=` / `⌘-`) |
@@ -42,7 +44,7 @@ NAV and FUN change the trackpad. Every other layer uses the base input-processor
 | Tap / two-finger tap | Click / right click, both from the driver | same | same |
 | Touching the pad at all | Holds the MOU layer, so the right thumbs are left/right/middle click | — | same as BASE |
 
-Pinch is off on purpose: the touchpad mistook small changes in finger spacing during a two-finger scroll for a pinch. Zoom lives on FUN instead, where vertical scrolling — two fingers or the edge strip — sends `⌘=` for scrolling up and `⌘-` for scrolling down, roughly one step per four wheel notches.
+Pinch is off on purpose: the touchpad mistook small changes in finger spacing during a two-finger scroll for a pinch. Zoom lives on FUN1 and FUN2 instead, where vertical scrolling — two fingers or the edge strip — sends `⌘=` for scrolling up and `⌘-` for scrolling down, roughly one step per four wheel notches.
 
 The rightmost 4% of the pad is an edge-scroll strip: put a finger down there and drag up or down and it scrolls vertically instead of moving the cursor, on every layer. The strip is latched when the finger lands, so drifting out of it mid-drag keeps scrolling; starting outside it never scrolls.
 
