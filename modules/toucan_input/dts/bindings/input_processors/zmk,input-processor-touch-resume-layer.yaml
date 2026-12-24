@@ -1,0 +1,36 @@
+# Copyright (c) 2026 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: |
+  指定したレイヤ(released-layer)が抜けた時点で指がトラックパッドに触れていれば、
+  別のレイヤ(activate-layer)を有効にする入力プロセッサ。
+
+  BTN_TOUCH の値を記録するだけで、イベントは変更も消費もしない。
+  activate-layer を抜く処理は持たないので、指を離したときに抜くプロセッサ
+  (&mo を割り当てた behaviors など)を同じチェーンの後ろに置くこと。
+
+  リスナーの全チェーン(ベースと全レイヤ override)に入れること。behaviors
+  プロセッサは一致したイベントをそこで止めるので、それより前に置く。
+
+  例:
+    touch_resume_mou: touch_resume_mou {
+        compatible = "zmk,input-processor-touch-resume-layer";
+        #input-processor-cells = <0>;
+        released-layer = <1>;
+        activate-layer = <4>;
+    };
+
+compatible: "zmk,input-processor-touch-resume-layer"
+
+include: ip_zero_param.yaml
+
+properties:
+  released-layer:
+    type: int
+    required: true
+    description: 無効になったことをきっかけにするレイヤの番号。
+
+  activate-layer:
+    type: int
+    required: true
+    description: 指が触れていたときに有効にするレイヤの番号。

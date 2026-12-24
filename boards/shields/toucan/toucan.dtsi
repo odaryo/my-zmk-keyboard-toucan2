@@ -153,6 +153,19 @@
             bindings  = <&mou_off_on_release>;
         };
 
+        // NAV を離した時点で指が触れていれば MOU に入れる。NAV のチェーンでは触れても
+        // MOU に入れず、BTN_TOUCH の押下は触れた瞬間の1回しか来ないので、これがないと
+        // 指を置いたまま NAV を離したときに MOU に入る機会がない。
+        // 接触状態を持つので、edge_scroll と同じく全チェーンに入れること。
+        // MOU を抜くのは後続の is_touching_processor / touch_release_mou_processor の役目。
+        // behaviors プロセッサは一致したイベントをそこで止めるので、それらより前に置く。
+        touch_resume_mou: touch_resume_mou {
+            compatible = "zmk,input-processor-touch-resume-layer";
+            #input-processor-cells = <0>;
+            released-layer = <1>;
+            activate-layer = <4>;
+        };
+
         // チェーンの前寄りに置かないこと。速度をスケーラ適用後の値で測る必要があり、
         // 前に置くと生の値で慣性が走る。
         scroll_momentum: scroll_momentum {
@@ -215,7 +228,7 @@
         device = <&trackpad_split>;
         // edge_scroll を後ろに回さないこと。絶対座標を消費して REL_Y をホイールに
         // 差し替えるので、他のプロセッサが先に生の値を見てしまう。
-        input-processors = <&edge_scroll>, <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 40>, <&is_touching_processor>, <&swipe_button_mapper>, <&scroll_momentum>;
+        input-processors = <&edge_scroll>, <&touch_resume_mou>, <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 40>, <&is_touching_processor>, <&swipe_button_mapper>, <&scroll_momentum>;
         nav_scroller {
             layers = <1>;
             input-processors = <
@@ -223,6 +236,7 @@
                 // チェーンは走らず(process-next 未指定時)、「ベースで触り始めて NAV に
                 // 切り替えてから離す」操作でラッチが residual に残る。
                 &edge_scroll
+                &touch_resume_mou
                 // ホイールに変換した後で反転しないのは、二本指スクロールまで逆向きに
                 // なるため(二本指はドライバの時点でホイールになっている)。
                 // 向きは二本指スクロールに合わせる。ドライバは二本指を HWHEEL = +REL_X、
@@ -244,6 +258,7 @@
                 // edge_scroll と is_touching_processor を省略しないこと。NAV と同じく、
                 // ベースで触り始めて FUN1 / FUN2 で離したときに解放を取りこぼす。
                 &edge_scroll
+                &touch_resume_mou
                 &zip_zoom_mapper
                 &zip_wheel_scaler 0 1
                 &zip_scroll_scaler 1 40
